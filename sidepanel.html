@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaraz Monitor</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <strong>Zaraz Monitor</strong>
+      <span id="status" class="status parado">Parado</span>
+    </div>
+    <div class="acoes">
+      <button id="btnIniciar" class="primario">Iniciar</button>
+      <button id="btnParar">Parar</button>
+      <button id="btnLimpar" title="Apaga o histórico">Limpar</button>
+      <button id="btnJson" title="Exportar histórico em JSON">JSON</button>
+      <button id="btnCsv" title="Exportar histórico em CSV">CSV</button>
+    </div>
+    <div id="aviso" class="aviso" hidden></div>
+  </header>
+
+  <details id="config" class="config">
+    <summary>Configurações</summary>
+    <label class="campo">Debug Key do Zaraz
+      <span class="linha">
+        <input id="debugKey" type="password" autocomplete="off" placeholder="Cole a chave de depuração">
+        <button id="btnVerChave" type="button">Mostrar</button>
+      </span>
+      <small>Trate como senha: no modo depuração o Zaraz mostra o token da API de Conversões. O monitor oculta o token no histórico.</small>
+    </label>
+    <fieldset class="campo">
+      <legend>O que testar</legend>
+      <label><input type="radio" name="modo" value="debug" checked> Configuração publicada (zaraz.debug)</label>
+      <label><input type="radio" name="modo" value="preview"> Rascunho não publicado (zaraz.preview)</label>
+    </fieldset>
+    <label class="check"><input id="reloadOnStart" type="checkbox" checked> Recarregar a página ao iniciar</label>
+    <label class="campo">Caminho do envio do formulário
+      <input id="leadPath" type="text" value="/api/lead">
+    </label>
+    <button id="btnSalvar" class="primario">Salvar configurações</button>
+  </details>
+
+  <section class="marcador">
+    <input id="txtMarcador" type="text" placeholder="Marcador (ex.: Teste 1 – lead MQL)">
+    <button id="btnMarcador">Adicionar</button>
+  </section>
+
+  <section id="resumo" class="resumo"></section>
+
+  <section class="filtros">
+    <div id="chips" class="chips"></div>
+    <div class="linha">
+      <input id="busca" type="search" placeholder="Buscar no histórico (nome, parâmetro, valor)">
+      <label class="check" title="Mostra o que o Zaraz faz por conta própria: gatilhos que não dispararam, visibilityChange, Cloudflare Analytics, valores vazios e os contadores de eventos, gatilhos e ações"><input id="mostrarTudo" type="checkbox"> Internos</label>
+    </div>
+  </section>
+
+  <main id="lista" class="lista"></main>
+
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

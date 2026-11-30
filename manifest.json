@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Zaraz Monitor",
+  "version": "1.1.1",
+  "description": "Liga o modo depuração do Cloudflare Zaraz e grava um histórico de gatilhos, ações e envios para Meta, GA4 e Google Ads.",
+  "permissions": ["debugger", "storage", "sidePanel", "cookies", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Abrir o Zaraz Monitor" }
+}
